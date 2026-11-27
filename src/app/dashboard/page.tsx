@@ -354,8 +354,9 @@ export default function Dashboard() {
           console.log("[Realtime Leads Channel Status]:", status);
         });
 
-      // 3. Polling de redundância com merge inteligente (impede recuo de estado / jitter na tela)
+      // 3. Polling leve de redundância apenas quando a aba está visível (Realtime WebSocket já sincroniza instantaneamente)
       pollingInterval = setInterval(async () => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         const { fetchFreshLeads, fetchFreshUsers } = await import("../../utils/leadsStore");
         const [freshUsers, freshLeads] = await Promise.all([
           fetchFreshUsers(),
@@ -382,7 +383,7 @@ export default function Dashboard() {
             });
           });
         }
-      }, 4000);
+      }, 30000);
     }
 
     // 4. Sincronização imediata ao focar janela ou alternar abas (vital para paridade imediata no Safari / iOS)

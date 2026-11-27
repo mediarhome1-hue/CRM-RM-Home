@@ -402,43 +402,23 @@ export const fetchFreshLeads = async (): Promise<Lead[]> => {
 };
 
 export const fetchFreshUsers = async (): Promise<UserCRM[]> => {
-  // 1. Tentar buscar via Backend API (/api/users) para garantir leitura com Service Role / Server-side
-  if (typeof window !== 'undefined') {
-    try {
-      const res = await fetch('/api/users', { cache: 'no-store' });
-      if (res.ok) {
-        const json = await res.json();
-        if (json?.users && Array.isArray(json.users) && json.users.length > 0) {
-          const cleanUsers = json.users.filter((u: any) => u && u.id);
-          try {
-            localStorage.setItem('lider_crm_users', JSON.stringify(cleanUsers));
-          } catch {
-            console.warn('LocalStorage quota limit reached in fetchFreshUsers.');
-          }
-          setSupabaseStatus({ isRestricted: false, errorMessage: undefined });
-          return cleanUsers;
-        }
-      }
-    } catch (apiErr) {
-      console.warn('Fallback de /api/users para cliente Supabase direto:', apiErr);
-    }
-  }
-
-  // 2. Fallback direto via cliente Supabase
+  // Consultar diretamente o Supabase via cliente para não consumir Fast Origin Transfer da Vercel em polling
   if (!isSupabaseConfigured) return getUsers();
   try {
     const { data, error } = await supabase.from('users_crm').select('*');
     if (!error && data) {
       const fresh = data.map(mapUserFromDB);
-      const cleanUsers = fresh.filter(u => u && u.id);
+      const cleanUsers = fresh.filter(u => u && u.id && !isLegacyRemovedUser(u));
+      const finalUsers = cleanUsers.length > 0 ? cleanUsers : INITIAL_USERS;
       if (typeof window !== 'undefined') {
         try {
-          localStorage.setItem('lider_crm_users', JSON.stringify(cleanUsers));
+          localStorage.setItem('lider_crm_users', JSON.stringify(finalUsers));
         } catch {
           console.warn('LocalStorage quota limit reached in fetchFreshUsers.');
         }
       }
-      return cleanUsers;
+      setSupabaseStatus({ isRestricted: false, errorMessage: undefined });
+      return finalUsers;
     }
     if (error) {
       console.error('Erro retornado pelo Supabase ao buscar usuários:', error.message);
