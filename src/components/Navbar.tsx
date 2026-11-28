@@ -16,7 +16,7 @@ const Navbar = ({ variant = 'default' }: { variant?: 'default' | 'transparent' }
       >
         <NavLink href="/#quem-somos">SOBRE</NavLink>
         <NavLink href="/#imoveis">IMÓVEIS</NavLink>
-        <NavLink href="/promocoes">PROMOÇÕES</NavLink>
+        <NavLink href="/#promocoes">PROMOÇÕES</NavLink>
         <span
           aria-hidden="true"
           className="w-[1.5px] h-4 sm:h-5 bg-[#eaeaea]/80 mx-2.5 sm:mx-4 md:mx-6 shrink-0"
