@@ -84,7 +84,7 @@ export async function GET() {
       if (u.status !== 'online') return false;
       if (!u.last_online_at) return false;
       const lastActive = new Date(u.last_online_at).getTime();
-      return (nowMs - lastActive) <= 60000;
+      return (nowMs - lastActive) <= 180000;
     });
 
     // Gerentes e Diretores (Leadership)
@@ -93,7 +93,7 @@ export async function GET() {
       if (u.status !== 'online') return false;
       if (!u.last_online_at) return false;
       const lastActive = new Date(u.last_online_at).getTime();
-      return (nowMs - lastActive) <= 60000;
+      return (nowMs - lastActive) <= 180000;
     });
 
     // Regra: Se houver corretores online -> corretores online.

@@ -135,7 +135,7 @@ export async function POST(req: Request) {
       if (u.status !== 'online') return false;
       if (!u.last_online_at) return false;
       const lastActive = new Date(u.last_online_at).getTime();
-      return (nowMs - lastActive) <= 60000;
+      return (nowMs - lastActive) <= 180000;
     });
 
     // Gerentes e Diretores (Leadership)
@@ -144,7 +144,7 @@ export async function POST(req: Request) {
       if (u.status !== 'online') return false;
       if (!u.last_online_at) return false;
       const lastActive = new Date(u.last_online_at).getTime();
-      return (nowMs - lastActive) <= 60000;
+      return (nowMs - lastActive) <= 180000;
     });
 
     // Regra: Se houver corretores online -> corretores online.
@@ -336,7 +336,7 @@ export async function POST(req: Request) {
         // Disparo assíncrono de notificação por WhatsApp (sem travar a resposta da requisição)
         const assignedUser = users?.find(u => u.id === assignedBrokerId);
         if (assignedUser && assignedUser.phone) {
-          const textNotification = `🚨 *NOVO LEAD ATRIBUÍDO NO CRM LÍDER!*\n\n👤 *Cliente:* ${name}\n📱 *Contato:* ${phone}\n🏠 *Interesse:* ${formName}\n\n👉 Acesse o CRM para atender: https://www.rmhomeimobiliaria.com/dashboard`;
+          const textNotification = `🚨 *NOVO LEAD ATRIBUÍDO NO CRM RM HOME!*\n\n👤 *Cliente:* ${name}\n📱 *Contato:* ${phone}\n🏠 *Interesse:* ${formName}\n\n👉 Acesse o CRM para atender: https://www.rmhomeimobiliaria.com/dashboard`;
           const notifyUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rmhomeimobiliaria.com'}/api/whatsapp/send`;
 
           fetch(notifyUrl, {

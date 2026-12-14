@@ -87,8 +87,8 @@ export async function POST(req: Request) {
 
       // Disparo assíncrono de notificação no WhatsApp informando nova interação do cliente
       if (assignedBroker && assignedBroker.phone) {
-        const textNotification = `🚨 *NOVA INTERAÇÃO DE CLIENTE NO SITE LÍDER!*\n\n👤 *Cliente:* ${name}\n📱 *Contato:* ${phone}\n🏠 *Novo Interesse:* ${safePropertyName}\n\n👉 Acesse o CRM para atender: https://www.liderimobiliariape.com.br/dashboard`;
-        const notifyUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.liderimobiliariape.com.br'}/api/whatsapp/send`;
+        const textNotification = `🚨 *NOVA INTERAÇÃO DE CLIENTE NO SITE RM HOME!*\n\n👤 *Cliente:* ${name}\n📱 *Contato:* ${phone}\n🏠 *Novo Interesse:* ${safePropertyName}\n\n👉 Acesse o CRM para atender: https://www.rmhomeimobiliaria.com/dashboard`;
+        const notifyUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rmhomeimobiliaria.com'}/api/whatsapp/send`;
 
         fetch(notifyUrl, {
           method: 'POST',
@@ -124,7 +124,7 @@ export async function POST(req: Request) {
       if (u.status !== 'online') return false;
       if (!u.last_online_at) return false;
       const lastActive = new Date(u.last_online_at).getTime();
-      return (nowMs - lastActive) <= 60000;
+      return (nowMs - lastActive) <= 180000;
     });
 
     // Gerentes e Diretores (Leadership)
@@ -133,7 +133,7 @@ export async function POST(req: Request) {
       if (u.status !== 'online') return false;
       if (!u.last_online_at) return false;
       const lastActive = new Date(u.last_online_at).getTime();
-      return (nowMs - lastActive) <= 60000;
+      return (nowMs - lastActive) <= 180000;
     });
 
     // Regra: Se houver corretores online -> corretores online.
@@ -198,8 +198,8 @@ export async function POST(req: Request) {
 
     // 6. Notificar corretor via WhatsApp no backend
     if (assignedBroker && assignedBroker.phone) {
-      const textNotification = `🚨 *NOVO LEAD DO SITE LÍDER!*\n\n👤 *Cliente:* ${name}\n📱 *Contato:* ${phone}\n🏠 *Interesse:* ${safePropertyName}\n\n👉 Acesse o CRM para atender: https://www.liderimobiliariape.com.br/dashboard`;
-      const notifyUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.liderimobiliariape.com.br'}/api/whatsapp/send`;
+      const textNotification = `🚨 *NOVO LEAD DO SITE RM HOME!*\n\n👤 *Cliente:* ${name}\n📱 *Contato:* ${phone}\n🏠 *Interesse:* ${safePropertyName}\n\n👉 Acesse o CRM para atender: https://www.rmhomeimobiliaria.com/dashboard`;
+      const notifyUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.rmhomeimobiliaria.com'}/api/whatsapp/send`;
 
       fetch(notifyUrl, {
         method: 'POST',

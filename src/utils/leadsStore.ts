@@ -1003,13 +1003,19 @@ export const addLeadNote = (leadId: string, note: string, authorName?: string): 
   return leads;
 };
 
-export const addLeadTask = (leadId: string, title: string, datetime: string): Lead[] => {
+export const addLeadTask = (
+  leadId: string,
+  title: string,
+  datetime: string,
+  taskId?: string,
+  createdAt?: string
+): Lead[] => {
   const newTask: Task = {
-    id: `task-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+    id: taskId || `task-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     title,
     datetime,
     completed: false,
-    createdAt: new Date().toISOString()
+    createdAt: createdAt || new Date().toISOString()
   };
 
   const leads = getLeads().map(l => {

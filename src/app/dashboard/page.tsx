@@ -786,14 +786,14 @@ export default function Dashboard() {
     setTaskTitle('');
     setTaskDatetime('');
 
-    // 2. Persistência no banco
-    addLeadTask(selectedLead.id, titleToSave, dtToSave);
+    // 2. Persistência no banco (mantendo exatamente o mesmo ID da tarefa criada no estado local)
+    addLeadTask(selectedLead.id, titleToSave, dtToSave, newTask.id, nowIso);
 
     // Se o corretor responsável tiver WhatsApp cadastrado, envia um lembrete no WhatsApp dele
     const assignedUser = users.find(u => u.id === selectedLead.assignedBrokerId);
     if (assignedUser && assignedUser.phone) {
       const formattedDate = new Date(dtToSave).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-      const text = `📅 *NOVA TAREFA AGENDADA NO CRM LÍDER!*\n\n📌 *Tarefa:* ${titleToSave}\n👤 *Cliente:* ${selectedLead.name}\n📱 *Contato:* ${selectedLead.phone}\n⏰ *Data/Hora:* ${formattedDate}\n\n👉 Acesse o CRM: https://www.liderimobiliariape.com.br/dashboard`;
+      const text = `📅 *NOVA TAREFA AGENDADA NO CRM RM HOME!*\n\n📌 *Tarefa:* ${titleToSave}\n👤 *Cliente:* ${selectedLead.name}\n📱 *Contato:* ${selectedLead.phone}\n⏰ *Data/Hora:* ${formattedDate}\n\n👉 Acesse o CRM: https://www.rmhomeimobiliaria.com/dashboard`;
 
       fetch('/api/whatsapp/send', {
         method: 'POST',
@@ -3718,7 +3718,7 @@ export default function Dashboard() {
                     <span className="text-[10px] text-slate-500 font-normal">Agora mesmo</span>
                   </div>
                   <div className="font-mono text-green-300 mt-1.5 leading-relaxed bg-[#0b141a]/60 p-3 rounded-xl border border-slate-800 whitespace-pre-line text-[11px]">
-                    {`🔔 *LÍDER IMOBILIÁRIA*
+                    {`🔔 *RM HOME IMOBILIÁRIA*
 
 *Novo Lead Atribuído!*
 *Nome:* ${simLead.name.split(' ')[0]}
