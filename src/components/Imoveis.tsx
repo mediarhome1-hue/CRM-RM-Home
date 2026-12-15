@@ -163,7 +163,7 @@ export default function Imoveis() {
               </div>
 
               {/* 4. Assinatura RM HOME IMOBILIÁRIA branca na base */}
-              <div className="flex items-center justify-center gap-2 sm:gap-2.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+              <div className="flex items-center justify-center gap-2 sm:gap-2.5 -translate-y-[36px] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
                 <img
                   src="/jardim-dos-marcos/rm-icon-white.svg"
                   alt=""
